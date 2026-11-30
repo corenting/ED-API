@@ -3,6 +3,7 @@ import datetime
 from cachier import cachier
 from dateutil.parser import parse
 from loguru import logger
+from sqlalchemy.orm import Session as OrmSession
 
 from app import __version__
 from app.config import DEBUG, INARA_API_KEY
@@ -75,22 +76,29 @@ class CommunityGoalsService:
         ]
 
     def _send_notification_for_change(
-        self, change_type: str, goal: CommunityGoalStatus
+        self, change_type: str, notification: dict[str, str]
     ) -> None:
-        notification = {
+        if send_fcm_notification(change_type, notification["title"], notification):
+            logger.info("FCM notification sent")
+        else:
+            logger.error("Failed to send FCM message")
+
+    @staticmethod
+    def _notification_data(goal: CommunityGoalStatus) -> dict[str, str]:
+        return {
             "title": goal.title,
             "current_tier": str(goal.current_tier),
             "date": datetime.datetime.now(tz=datetime.UTC).isoformat(),
         }
 
-        if send_fcm_notification(change_type, goal.title, notification):
-            logger.info("FCM notification sent")
-        else:
-            logger.error("Failed to send FCM message")
-
-    def _compare_data(
+    def _detect_changes(
         self, previous: list[CommunityGoalStatus], latest: list[CommunityGoalStatus]
-    ) -> None:
+    ) -> list[tuple[str, dict[str, str]]]:
+        """Compare previous and latest data.
+
+        Return a list of (change type, notification data) tuples.
+        """
+        changes: list[tuple[str, dict[str, str]]] = []
         for goal in latest:
             logger.info(f"Checking for updates for {goal.title}...")
             previous_goal = next((x for x in previous if x.id == goal.id), None)
@@ -100,70 +108,85 @@ class CommunityGoalsService:
                 logger.info(
                     f"Goal {goal.title} started", extra={"community_goal": goal}
                 )
-                self._send_notification_for_change("new_goal", goal)
+                changes.append(("new_goal", self._notification_data(goal)))
+                continue
+
+            # Goal already finished: the state is final, so never
+            # send notifications for it again, even if the API says otherwise
+            if previous_goal.is_finished:
+                logger.info(f"Goal {goal.title} already finished, ignoring API data")
                 continue
 
             # Finished goal
-            if goal.is_finished and not previous_goal.is_finished:
+            if goal.is_finished:
                 logger.info(
                     f"Goal {goal.title} finished", extra={"community_goal": goal}
                 )
-                self._send_notification_for_change("finished_goal", goal)
+                changes.append(("finished_goal", self._notification_data(goal)))
                 continue
 
             # Check if new tier
-            if goal.current_tier > previous_goal.current_tier and not goal.is_finished:
+            if goal.current_tier > previous_goal.current_tier:
                 logger.info(
                     f"Goal {goal.title} changed tier ({goal.current_tier} from {previous_goal.current_tier})",
                     extra={"community_goal": goal},
                 )
-                self._send_notification_for_change("new_tier", goal)
+                changes.append(("new_tier", self._notification_data(goal)))
                 continue
 
             logger.info(f"No updates for {goal.title}")
 
+        return changes
+
     def _store_updated_data(
         self,
+        session: OrmSession,
         latest_data: list[CommunityGoalStatus],
         previous_data: list[CommunityGoalStatus] | None,
     ) -> None:
-        with Session.begin() as session:
-            # If no previous data, store all
-            if previous_data is None:
-                for item in latest_data:
-                    session.add(item)
-                return
-
-            # Else compare to not store bad data
+        # If no previous data, store all
+        if previous_data is None:
             for item in latest_data:
-                previous_item = next(
-                    (x for x in previous_data if x.id == item.id), None
-                )
+                session.add(item)
+            return
 
-                # No previous item, store
-                if previous_item is None:
-                    session.add(item)
-                    continue
+        # Else compare to not store bad data
+        for item in latest_data:
+            previous_item = next((x for x in previous_data if x.id == item.id), None)
 
-                # If previous has bigger tier, don't save new one
-                if previous_item.current_tier > item.current_tier:
-                    continue
+            # No previous item, store
+            if previous_item is None:
+                session.add(item)
+                continue
 
-                # If previous is finished but now is ongoing, ignore
-                if previous_item.is_finished and not item.is_finished:
-                    continue
+            # Already finished goal: the state is final, so never change it
+            # again, even if the API says otherwise
+            if previous_item.is_finished:
+                continue
 
-                # Else, update
-                db_item = (
-                    session.query(CommunityGoalStatus)
-                    .filter(CommunityGoalStatus.id == item.id)
-                    .one()
-                )
-                db_item.id = item.id
+            # previous_item is the same object as the db one (same session)
+            db_item = previous_item
+
+            # Finished goal: always store the finished state (it is final),
+            # even if the API also reports a lower tier
+            if item.is_finished:
                 db_item.last_update = item.last_update
-                db_item.is_finished = item.is_finished
-                db_item.current_tier = item.current_tier
+                db_item.is_finished = True
+                db_item.current_tier = max(
+                    previous_item.current_tier, item.current_tier
+                )
                 db_item.title = item.title
+                continue
+
+            # If previous has bigger tier, don't save new one
+            if previous_item.current_tier > item.current_tier:
+                continue
+
+            # Else, update
+            db_item.last_update = item.last_update
+            db_item.is_finished = item.is_finished
+            db_item.current_tier = item.current_tier
+            db_item.title = item.title
 
     def send_notifications(self) -> None:
         """Send a FCM notification with CGs changes."""
@@ -183,17 +206,22 @@ class CommunityGoalsService:
             if goal.title
         ]
 
-        # Get previous data from db
+        # Get previous data from db, store the new state, and only then send
+        # the notifications: a notification is sent at most once per
+        # persisted state change, so a goal marked finished can never
+        # trigger notifications again
         with Session.begin() as session:
             previous_data = session.query(CommunityGoalStatus).all()
 
             # If no previous data, write it and exit
             if len(previous_data) == 0:
-                self._store_updated_data(data_to_save, None)
+                self._store_updated_data(session, data_to_save, None)
                 return
 
-            # Else compare
-            self._compare_data(previous_data, data_to_save)
+            # Else detect changes and store the new data
+            changes = self._detect_changes(previous_data, data_to_save)
+            self._store_updated_data(session, data_to_save, previous_data)
 
-            # Then replace previous
-            self._store_updated_data(data_to_save, previous_data)
+        # Send the notifications only after the new state is committed
+        for change_type, notification in changes:
+            self._send_notification_for_change(change_type, notification)
