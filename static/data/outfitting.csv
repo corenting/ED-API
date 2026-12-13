@@ -532,11 +532,11 @@ id,symbol,category,name,mount,guidance,ship,class,rating,entitlement
 128662527,Hpt_CloudScanner_Size0_Class3,utility,Frame Shift Wake Scanner,,,,0,C,
 128662528,Hpt_CloudScanner_Size0_Class4,utility,Frame Shift Wake Scanner,,,,0,B,
 128662529,Hpt_CloudScanner_Size0_Class5,utility,Frame Shift Wake Scanner,,,,0,A,
-128662530,Hpt_CrimeScanner_Size0_Class1,utility,Kill Warrant Scanner,,,,0,E,
-128662531,Hpt_CrimeScanner_Size0_Class2,utility,Kill Warrant Scanner,,,,0,D,
-128662532,Hpt_CrimeScanner_Size0_Class3,utility,Kill Warrant Scanner,,,,0,C,
-128662533,Hpt_CrimeScanner_Size0_Class4,utility,Kill Warrant Scanner,,,,0,B,
-128662534,Hpt_CrimeScanner_Size0_Class5,utility,Kill Warrant Scanner,,,,0,A,
+128662530,Hpt_CrimeScanner_Size0_Class1,utility,Kill Warrant Scanner,,,,0,E,removed
+128662531,Hpt_CrimeScanner_Size0_Class2,utility,Kill Warrant Scanner,,,,0,D,removed
+128662532,Hpt_CrimeScanner_Size0_Class3,utility,Kill Warrant Scanner,,,,0,C,removed
+128662533,Hpt_CrimeScanner_Size0_Class4,utility,Kill Warrant Scanner,,,,0,B,removed
+128662534,Hpt_CrimeScanner_Size0_Class5,utility,Kill Warrant Scanner,,,,0,A,removed
 128662535,Int_StellarBodyDiscoveryScanner_Standard,internal,Basic Discovery Scanner,,,,1,E,removed
 128663560,Int_StellarBodyDiscoveryScanner_Intermediate,internal,Intermediate Discovery Scanner,,,,1,D,removed
 128663561,Int_StellarBodyDiscoveryScanner_Advanced,internal,Advanced Discovery Scanner,,,,1,C,removed
@@ -1057,6 +1057,8 @@ id,symbol,category,name,mount,guidance,ship,class,rating,entitlement
 128935982,Hpt_DumbfireMissileRack_Fixed_Small_Advanced,hardpoint,Advanced Missile Rack,Fixed,Dumbfire,,1,B,
 128935983,Hpt_DumbfireMissileRack_Fixed_Medium_Advanced,hardpoint,Advanced Missile Rack,Fixed,Dumbfire,,2,B,
 128975719,Int_PlanetApproachSuite_Advanced,internal,Advanced Planetary Approach Suite,,,,1,I,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+128957069,Int_CorrosionProofCargoRack_Size5_Class1,internal,Corrosion Resistant Cargo Rack,,,,5,E,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+128957070,Int_CorrosionProofCargoRack_Size6_Class1,internal,Corrosion Resistant Cargo Rack,,,,6,E,ELITE_HORIZONS_V_PLANETARY_LANDINGS
 129001921,Int_MultiDroneControl_Mining_Size3_Class1,internal,Mining Multi Limpet Controller,,,,3,E,
 129001922,Int_MultiDroneControl_Mining_Size3_Class3,internal,Mining Multi Limpet Controller,,,,3,C,
 129001923,Int_MultiDroneControl_Operations_Size3_Class3,internal,Operations Multi Limpet Controller,,,,3,C,
@@ -1067,7 +1069,7 @@ id,symbol,category,name,mount,guidance,ship,class,rating,entitlement
 129001928,Int_MultiDroneControl_Xeno_Size3_Class4,internal,Xeno Multi Limpet Controller,,,,3,B,
 129001929,Int_MultiDroneControl_Universal_Size7_Class3,internal,Universal Multi Limpet Controller,,,,7,C,
 129001930,Int_MultiDroneControl_Universal_Size7_Class5,internal,Universal Multi Limpet Controller,,,,7,A,
-129019260,Int_ExpModuleStabiliser_Size3_Class3,internal,Experimental Weapon Stabiliser,,,,3,F,
+129019260,Int_ExpModuleStabiliser_Size3_Class3,internal,Experimental Weapon Stabiliser,,,,3,F,ELITE_HORIZONS_V_EXPERIMENTALSTABILISER_SIZE3
 129019261,Int_ExpModuleStabiliser_Size5_Class3,internal,Experimental Weapon Stabiliser,,,,5,F,ELITE_HORIZONS_V_EXPERIMENTALSTABILISER_SIZE5
 129019262,Hpt_CausticSinkLauncher_Turret_Tiny,utility,Caustic Sink Launcher,,,,0,I,?
 129022079,Hpt_ATDumbfireMissile_Fixed_Large_V2,hardpoint,Enhanced AX Missile Rack,Fixed,Dumbfire,,3,B,ELITE_HORIZONS_V_PLANETARY_LANDINGS
@@ -1187,8 +1189,8 @@ id,symbol,category,name,mount,guidance,ship,class,rating,entitlement
 129043774,Int_MkII_PassengerCabin_Size4_Class2,internal,MkII Business Class Passenger Cabin,,,,4,C,
 129043775,Int_MkII_PassengerCabin_Size5_Class1,internal,MkII Economy Class Passenger Cabin,,,,5,D,
 129043776,Int_MkII_PassengerCabin_Size5_Class2,internal,MkII Business Class Passenger Cabin,,,,5,C,
-129043777,Int_MkII_PassengerCabin_Size6_Class1,internal,MkII Economy Class Passenger Cabin,,,,5,D,
-129043778,Int_MkII_PassengerCabin_Size6_Class2,internal,MkII Business Class Passenger Cabin,,,,5,C,
+129043777,Int_MkII_PassengerCabin_Size6_Class1,internal,MkII Economy Class Passenger Cabin,,,,6,D,
+129043778,Int_MkII_PassengerCabin_Size6_Class2,internal,MkII Business Class Passenger Cabin,,,,6,C,
 129044375,Hpt_Railgun_Fixed_Medium,mercgear,Enduring Feedback Rail Gun,,,,2,B,
 129044376,Int_PowerDistributor_Size5_Class5,mercgear,Balanced Power Distributor,,,,5,A,
 129044377,Int_ModuleReinforcement_Size5_Class2,mercgear,Heavy Duty Module Reinforcement Package,,,,5,D,
@@ -1219,3 +1221,41 @@ id,symbol,category,name,mount,guidance,ship,class,rating,entitlement
 129045963,Int_FighterBay_Size5_Class1_Free,internal,Vessel Hangar,,,,5,D,ELITE_V_MKIFIGHTERBAY_FREE
 129045964,Int_FighterBay_Size6_Class1_Free,internal,Vessel Hangar,,,,6,D,ELITE_V_MKIFIGHTERBAY_FREE
 129045965,Int_FighterBay_Size7_Class1_Free,internal,Vessel Hangar,,,,7,D,ELITE_V_MKIFIGHTERBAY_FREE
+129046027,AnacondaMkII_Armour_Grade1,standard,Mk II Ablative Lightweight Alloys,,,Anaconda Mk II,1,C,ELITE_V_ANACONDA_MKII
+129046028,AnacondaMkII_Armour_Grade1_Default,standard,Lightweight Alloy,,,Anaconda Mk II,1,C,ELITE_V_ANACONDA_MKII
+129046029,AnacondaMkII_Armour_Grade2,standard,Mk II Ablative Reinforced Alloys,,,Anaconda Mk II,1,B,ELITE_V_ANACONDA_MKII
+129046030,AnacondaMkII_Armour_Grade3,standard,Mk II Ablative Military Grade Composite,,,Anaconda Mk II,1,A,ELITE_V_ANACONDA_MKII
+129046031,AnacondaMkII_Armour_Mirrored,standard,Mk II Ablative Mirrored Surface Composite,,,Anaconda Mk II,1,A,ELITE_V_ANACONDA_MKII
+129046032,AnacondaMkII_Armour_Reactive,standard,Mk II Ablative Reactive Surface Composite,,,Anaconda Mk II,1,A,ELITE_V_ANACONDA_MKII
+129046055,Int_LargeBuggyBay_Size2_Class3,internal,Large Planetary Vehicle Hangar,,,,2,F,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+129046056,Int_LargeBuggyBay_Size4_Class3,internal,Large Planetary Vehicle Hangar,,,,4,F,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+129046057,Int_LargeBuggyBay_Size6_Class3,internal,Large Planetary Vehicle Hangar,,,,6,F,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+129046058,Int_MkIILargeBuggyBay_Size2_Class3,internal,Mk II Large Planetary Vehicle Hangar,,,,2,F,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+129046059,Int_MkIILargeBuggyBay_Size4_Class3,internal,Mk II Large Planetary Vehicle Hangar,,,,4,F,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+129046060,Int_MkIILargeBuggyBay_Size6_Class3,internal,Mk II Large Planetary Vehicle Hangar,,,,6,F,ELITE_HORIZONS_V_PLANETARY_LANDINGS
+129046181,Int_LargeBuggyBay_Size2_Class3_Free,internal,Large Planetary Vehicle Hangar,,,,2,F,ELITE_V_LARGEBUGGYBAY_FREE
+129046182,Int_LargeBuggyBay_Size4_Class3_Free,internal,Large Planetary Vehicle Hangar,,,,4,F,ELITE_V_LARGEBUGGYBAY_FREE
+129046183,Int_LargeBuggyBay_Size6_Class3_Free,internal,Large Planetary Vehicle Hangar,,,,6,F,ELITE_V_LARGEBUGGYBAY_FREE
+129046184,Int_MkIILargeBuggyBay_Size2_Class3_Free,internal,Mk II Large Planetary Vehicle Hangar,,,,2,F,ELITE_V_LARGEBUGGYBAY_FREE
+129046185,Int_MkIILargeBuggyBay_Size4_Class3_Free,internal,Mk II Large Planetary Vehicle Hangar,,,,4,F,ELITE_V_LARGEBUGGYBAY_FREE
+129046186,Int_MkIILargeBuggyBay_Size6_Class3_Free,internal,Mk II Large Planetary Vehicle Hangar,,,,6,F,ELITE_V_LARGEBUGGYBAY_FREE
+129046187,Hpt_Cannon_Fixed_Huge,mercgear,Force Impact Cannon,Fixed,,,4,B,
+129046188,Hpt_PulseLaserBurst_Gimbal_Medium,mercgear,Regenerative Burst Laser,Gimballed,,,2,F,
+129046189,Hpt_BeamLaser_Fixed_Huge,mercgear,Overloaded Beam Laser,Fixed,,,4,A,
+129046190,Hpt_BasicMissileRack_Fixed_Large,mercgear,Exposing Missiles,Fixed,Seeker,,3,A,
+129051593,Int_LargeCargoRack_Size6_Class1,internal,Mk II Cargo Rack,,,,6,D,
+129051855,Hpt_ManifestScanNeutraliser,utility,Manifest Scan Neutraliser,,,Copperhead,0,E,
+129051856,Hpt_ScanJammer,utility,Scanner Scrambler,,,,0,F,
+129051857,Hpt_FSDDestabiliserMineLauncher_Fixed_Medium,internal,FSD Destabiliser Mine Launcher,Fixed,,,2,I,
+129051858,Hpt_FSDDestabiliserMineLauncher_Fixed_Small,internal,FSD Destabiliser Mine Launcher,Fixed,,,1,I,
+129051859,Hpt_FSDDestabiliserMineLauncher_Fixed_Large,internal,FSD Destabiliser Mine Launcher,Fixed,,,3,I,
+129051872,MediumSmuggler01_Armour_Grade1,standard,Lightweight Alloy,,,Copperhead,1,C,ELITE_V_MEDIUM_SMUGGLER_01
+129051873,MediumSmuggler01_Armour_Grade2,standard,Reinforced Alloy,,,Copperhead,1,B,ELITE_V_MEDIUM_SMUGGLER_01
+129051874,MediumSmuggler01_Armour_Grade3,standard,Military Grade Composite,,,Copperhead,1,A,ELITE_V_MEDIUM_SMUGGLER_01
+129051875,MediumSmuggler01_Armour_Mirrored,standard,Mirrored Surface Composite,,,Copperhead,1,A,ELITE_V_MEDIUM_SMUGGLER_01
+129051876,MediumSmuggler01_Armour_Reactive,standard,Reactive Surface Composite,,,Copperhead,1,A,ELITE_V_MEDIUM_SMUGGLER_01
+129055283,Int_SilentRunning_MkII_Size2_Class3,internal,Emissions Sink Stabiliser,,,Copperhead,2,F,
+129055284,Int_LargeCargoRack_Size5_Class1,internal,Mk II Cargo Rack,,,,5,D,
+129055873,Int_Powerplant_Size6_Class5,mercgear,Heat Efficient Power Plant,,,,6,A,
+129055874,Int_Powerplant_Size5_Class5,mercgear,Heat Efficient Power Plant,,,,5,A,
+129055876,Hpt_PlasmaAccelerator_Fixed_Large,mercgear,Rapid Plasma Accelerator,Fixed,,,3,B,
